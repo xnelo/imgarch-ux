@@ -10,7 +10,8 @@
   },
   "dependencies": {
     "bootstrap": "5.3.8",
-    "iron-session": "^8.0.4",
+    "iron-session": "^9.1.0",
+    "jose": "^6.2.18",
     "jquery": "^3.7.1",
     "next": "16.1.4",
     "openid-client": "^6.5.0",
