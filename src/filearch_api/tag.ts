@@ -1,10 +1,11 @@
 import logger from "@/lib/logger";
-import { ActionResponse, ActionType, FilearchAPI_IdObject, ResourceType, SortDirection } from "./FilearchAPI";
+import { ActionResponse, ActionType, FilearchAPI_IdObject, FilearchFile, ResourceType, SortDirection, StorageType } from "./FilearchAPI";
 import { GetAllPaginatedData, logActionResponseErrors, MakeAPICall } from "./FilearchAPI_ServerFunctions"
 import { group } from "console";
 
 const TAG_LIMIT_PER_REQUEST:number = 1000;
 const TAG_SEARCH_LIMIT_DEFAULT:number = 15;
+const TAG_FILES_ASSIGNED_DEFAULT_LIMIT:number = 20;
 
 export interface FilearchTagStats {
   usage_count: number;
@@ -222,6 +223,17 @@ export async function GetAllTagsOnFile(accessToken:string, fileId: number, group
     TAG_LIMIT_PER_REQUEST,
     ResourceType.TAG,
     additionalParams);
+}
+
+export async function GetAllFilesTagAssignedTo(accessToken:string, tagId:number): Promise<FilearchFile[] | null> {
+  logger.debug("GetAllFilesTagAssignedTo tag_id="+tagId);
+
+  return await GetAllPaginatedData(
+    accessToken,
+    process.env.NEXT_PUBLIC_FILEARCH_API_URL + "/tag/" + tagId + "/assigned_files",
+    SortDirection.ASCENDING,
+    TAG_FILES_ASSIGNED_DEFAULT_LIMIT,
+    ResourceType.FILE);
 }
 
 export async function GetGroupIdsTagIsSharedIn(accessToken:string, tagId:number): Promise<number[]> {

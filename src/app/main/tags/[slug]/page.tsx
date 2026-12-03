@@ -1,7 +1,8 @@
+import TagFilesOn from "@/components/tag_groups/TagFilesOn";
 import TagGroupView from "@/components/tag_groups/TagGroupView";
-import { FilearchGroup } from "@/filearch_api/FilearchAPI";
+import { FilearchFile, FilearchGroup } from "@/filearch_api/FilearchAPI";
 import { GetGroupsIn } from "@/filearch_api/group";
-import { FilearchTag, GetGroupIdsTagIsSharedIn, GetTagInfo } from "@/filearch_api/tag";
+import { FilearchTag, GetAllFilesTagAssignedTo, GetGroupIdsTagIsSharedIn, GetTagInfo } from "@/filearch_api/tag";
 import { getSession } from "@/lib/lib";
 
 export default async function TagDetailPage({params,}: {params: Promise<{ slug: number }>;}) {
@@ -29,6 +30,7 @@ export default async function TagDetailPage({params,}: {params: Promise<{ slug: 
 
   const groupsUserIn:Promise<FilearchGroup[] | null> = GetGroupsIn(session.access_token);
   const groupsTagIn:Promise<number[]> = GetGroupIdsTagIsSharedIn(session.access_token, slug);
+  const filesTagAssignedTo:Promise<FilearchFile[] | null> = GetAllFilesTagAssignedTo(session.access_token, slug);
 
   return (
     <main>
@@ -50,6 +52,8 @@ export default async function TagDetailPage({params,}: {params: Promise<{ slug: 
         </div>
 
         <TagGroupView tagId={tagInfo.id} groupsUserIn={groupsUserIn} idOfGroupsTagIn={groupsTagIn}/>
+        
+        <TagFilesOn filesTagAssignedTo={filesTagAssignedTo}/>
       </div>
     </main>
   );

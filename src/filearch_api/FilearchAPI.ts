@@ -95,7 +95,7 @@ export interface FilearchFile extends FilearchAPI_IdObject {
   storage_type: StorageType;
   storage_key: string;
   original_filename: string;
-  mime_type: string;
+  mime_type?: string;
 }
 
 export interface FilearchGroupFile extends FilearchFile {
