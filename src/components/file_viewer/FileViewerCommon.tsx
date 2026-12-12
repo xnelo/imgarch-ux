@@ -144,10 +144,7 @@ export default function FileViewerCommon(
     }
   };
 
-  const [activAccordionKeys, setActiveAccordionKeys] = useState<AccordionEventKey>(() => {
-    const loadedValue = localStorage.getItem(LOCAL_STORAGE_KEY_TOOL_ACTIVE_KEY) || "";
-    return loadedValue.split(",");
-  });
+  const [activAccordionKeys, setActiveAccordionKeys] = useState<AccordionEventKey>(null);
 
   function handleAccordionSelect(eventKey: AccordionEventKey | null) {
     setActiveAccordionKeys(eventKey);
@@ -159,6 +156,9 @@ export default function FileViewerCommon(
     getImageToDisplay();
     getImageTags();
     getImageFolderPath();
+
+    const loadedValue = localStorage.getItem(LOCAL_STORAGE_KEY_TOOL_ACTIVE_KEY) || "";
+    setActiveAccordionKeys(loadedValue.split(","));
   }, [])
 
   return (
