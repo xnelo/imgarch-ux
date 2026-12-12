@@ -10,11 +10,13 @@ import { FilearchTag } from "@/filearch_api/tag";
 import { FilearchFolder } from "@/filearch_api/folder";
 import { GetFolderPath } from "./actions/FileActions";
 import { GetTagsForFile } from "./actions/Tags";
+import { AccordionEventKey } from "react-bootstrap/esm/AccordionContext";
 
 const DEFAULT_IMAGE_ZOOM: number = 100;
 const MIN_IMAGE_ZOOM: number = 25;
 const MAX_IMAGE_ZOOM: number = 400;
 const IMAGE_ZOOM_STEP: number = 5;
+const LOCAL_STORAGE_KEY_TOOL_ACTIVE_KEY = "fileViewerAccordionActiveKey";
 
 function FileViewLoading() {
   return(
@@ -142,6 +144,17 @@ export default function FileViewerCommon(
     }
   };
 
+  const [activAccordionKeys, setActiveAccordionKeys] = useState<AccordionEventKey>(() => {
+    const loadedValue = localStorage.getItem(LOCAL_STORAGE_KEY_TOOL_ACTIVE_KEY) || "";
+    return loadedValue.split(",");
+  });
+
+  function handleAccordionSelect(eventKey: AccordionEventKey | null) {
+    setActiveAccordionKeys(eventKey);
+    localStorage.setItem(LOCAL_STORAGE_KEY_TOOL_ACTIVE_KEY, eventKey === null || eventKey === undefined ? "" : eventKey.toString());
+  }
+  
+
   useEffect(() => { 
     getImageToDisplay();
     getImageTags();
@@ -154,7 +167,7 @@ export default function FileViewerCommon(
           {isLoading ? <FileViewLoading/> : <FileViewImage imgUrl={imgUrl} imgZoom={imgZoom}/> }
         </div>
         <div style={{width:'20%', float:'left'}}>
-          <Accordion alwaysOpen>
+          <Accordion activeKey={activAccordionKeys} onSelect={handleAccordionSelect} alwaysOpen>
             <Accordion.Item eventKey="0">
               <Accordion.Header>Zoom</Accordion.Header>
               <Accordion.Body>
