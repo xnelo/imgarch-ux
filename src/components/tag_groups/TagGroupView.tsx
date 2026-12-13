@@ -133,11 +133,11 @@ export default function TagGroupView({ tagId, groupsUserIn, idOfGroupsTagIn}: {t
     <DndProvider backend={HTML5Backend}>
       <div className="container" style={{marginTop:'20px'}}>
         <div className="row">
-          <div className={`col ${styles.TagGroupAvailableColumn}`}>
+          <div className={`col ${styles.TagFileOnContainer}`} style={{marginRight:'10px'}}>
             <h3>Groups Available</h3>
             <GroupDroppable groupsToDisplay={groupsToDisplay} acceptType={DragTypes.GROUP_IN} dropCallback={unshareDropCallback}/>
           </div>
-          <div className={`col ${styles.TagGroupInColumn}`}>
+          <div className={`col ${styles.TagFileOnContainer}`}>
             <h3>Groups Shared With</h3>
             <GroupDroppable groupsToDisplay={groupsTagInToDisplay} acceptType={DragTypes.GROUP_AVAILABLE} dropCallback={shareDropCallback}/>
           </div>

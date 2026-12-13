@@ -2,7 +2,7 @@ import { CSSProperties, useEffect, useState } from "react";
 import { FileItem } from "./FileItem";
 import FileItemView from "./FileItemView";
 import { useInView } from "react-intersection-observer";
-import FileViewer from "./FileViewer";
+import FileViewerModal from "./FileViewerModal";
 import { FilearchFile, FilearchGroupFile, PaginationContract } from "@/filearch_api/FilearchAPI";
 
 function isGroupFile(toCheck:any): toCheck is FilearchGroupFile {
@@ -52,11 +52,11 @@ export default function FilesViewer(
     } else {
       const mappedResults = res.data.map(z => ({
         id: z.id,
-        ownerId: z.owner_id,
-        folderId: z.folder_id,
-        storageType: z.storage_type,
-        storageKey: z.storage_key,
-        originalFilename: z.original_filename,
+        owner_id: z.owner_id,
+        folder_id: z.folder_id,
+        storage_type: z.storage_type,
+        storage_key: z.storage_key,
+        original_filename: z.original_filename,
         mimeType: z.mime_type,
         item_type: isGroupFile(z) ? z.item_type : null,
         folder_in: isGroupFile(z) ? z.folder_in : null,
@@ -104,7 +104,7 @@ export default function FilesViewer(
 
   return (
     <>
-      <FileViewer
+      <FileViewerModal
         show={show}
         fileItemToShow={shownFileItem}
         onHideCallback={handleCloseSelectedImage}

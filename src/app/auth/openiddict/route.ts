@@ -16,9 +16,10 @@ export async function GET(request: NextRequest) {
     pkceCodeVerifier: session.code_verifier,
     expectedState: session.state,
   })
-  const { access_token } = tokenSet
-  session.isLoggedIn = true
-  session.access_token = access_token
+  const { access_token, refresh_token } = tokenSet;
+  session.isLoggedIn = true;
+  session.access_token = access_token;
+  session.refresh_token = refresh_token;
   const claims = tokenSet.claims()!
   const { sub } = claims
   // call userinfo endpoint to get user info

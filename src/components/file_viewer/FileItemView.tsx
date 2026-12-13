@@ -66,7 +66,7 @@ export default function FileItemView(
   const { openYesNoDialog } = useDialog();
 
   const deleteItemClicked = async () => {
-    openYesNoDialog("Are you sure?", <p>Do you really want to delete file <b>{fileData.originalFilename}</b><i>({fileData.id})</i>?</p>, deleteItem);
+    openYesNoDialog("Are you sure?", <p>Do you really want to delete file <b>{fileData.original_filename}</b><i>({fileData.id})</i>?</p>, deleteItem);
   };
 
   function imageSelected() {
@@ -81,15 +81,15 @@ export default function FileItemView(
     
     const successfullyRemoved:boolean = await RemoveItemFromGroupAction(groupViewId, fileData.id, GroupItemType.FILE);
     if (!successfullyRemoved) {
-      toast.error("Error removing file '" + fileData.originalFilename + "'(" + fileData.id + ") from group.");
+      toast.error("Error removing file '" + fileData.original_filename + "'(" + fileData.id + ") from group.");
     } else { 
-      toast.success("File '" + fileData.originalFilename + "' removed from group.");
+      toast.success("File '" + fileData.original_filename + "' removed from group.");
       deleteEventCompleteCallback(fileData.id);
     }
   };
 
   const removeItemClicked = async () => {
-    openYesNoDialog("Are you sure?", <p>Do you really want to remove <b>{fileData.originalFilename}</b><i>({fileData.id})</i>?</p>, removeItem);
+    openYesNoDialog("Are you sure?", <p>Do you really want to remove <b>{fileData.original_filename}</b><i>({fileData.id})</i>?</p>, removeItem);
   };
 
   const removeFolder = async () => {
@@ -169,7 +169,7 @@ export default function FileItemView(
         </div>
         <div className={`text-center ${styles.fileitem_text}`}>
           {fileData.id}<br />
-          {fileData.originalFilename}
+          {fileData.original_filename}
         </div>
       </div>
     </div>

@@ -1,13 +1,6 @@
-import { GroupItemType, StorageType } from "@/filearch_api/FilearchAPI";
+import { FilearchFile, GroupItemType, StorageType } from "@/filearch_api/FilearchAPI";
 
-export interface FileItem {
-  id: number;
-  ownerId: number;
-  folderId: number;
-  storageType: StorageType;
-  storageKey: string;
-  originalFilename: string;
-  mimeType: string;
+export interface FileItem extends FilearchFile {
   // Group Info
   item_type: GroupItemType | null;
   folder_in: string | null;
